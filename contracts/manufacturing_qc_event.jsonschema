@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "manufacturing_qc_event",
+  "type": "object",
+  "required": [
+    "qc_event_id",
+    "event_ts",
+    "robot_id",
+    "component",
+    "measurement",
+    "status",
+    "batch_id"
+  ],
+  "properties": {
+    "qc_event_id": {"type": "string", "minLength": 3},
+    "event_ts": {"type": "string", "format": "date-time"},
+    "robot_id": {"type": "string", "pattern": "^R-[0-9]{3}$"},
+    "component": {"type": "string", "enum": ["arm_joint", "camera", "controller", "power_unit"]},
+    "measurement": {"type": "number", "minimum": 0},
+    "status": {"type": "string", "enum": ["pass", "fail"]},
+    "batch_id": {"type": "string", "pattern": "^B-[0-9]{3}$"}
+  },
+  "additionalProperties": false
+}

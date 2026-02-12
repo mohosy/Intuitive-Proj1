@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: robot_events
+      - name: manufacturing_qc_events
+      - name: pipeline_runs
+      - name: bad_records
+
+models:
+  - name: stg_robot_events
+    columns:
+      - name: event_id
+        tests: [not_null, unique]
+      - name: subsystem
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['vision', 'arm', 'network', 'control']
+  - name: stg_manufacturing_qc_events
+    columns:
+      - name: qc_event_id
+        tests: [not_null, unique]
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['pass', 'fail']
+  - name: mart_robot_reliability
+    columns:
+      - name: robot_id
+        tests: [not_null, unique]
+      - name: p95_latency_ms
+        tests: [not_null]
+  - name: mart_case_summary
+    columns:
+      - name: case_id
+        tests: [not_null, unique]

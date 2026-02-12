@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "robot_event",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_ts",
+    "robot_id",
+    "case_id",
+    "subsystem",
+    "latency_ms",
+    "error_code",
+    "firmware_version"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 3},
+    "event_ts": {"type": "string", "format": "date-time"},
+    "robot_id": {"type": "string", "pattern": "^R-[0-9]{3}$"},
+    "case_id": {"type": "string", "pattern": "^C-[0-9]{4}$"},
+    "subsystem": {"type": "string", "enum": ["vision", "arm", "network", "control"]},
+    "latency_ms": {"type": "integer", "minimum": 1, "maximum": 1000},
+    "error_code": {"type": "string"},
+    "firmware_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"}
+  },
+  "additionalProperties": false
+}

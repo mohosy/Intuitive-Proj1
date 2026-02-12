@@ -1,0 +1,12 @@
+intuitive_proj1:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: pipeline
+      password: pipeline
+      port: 5432
+      dbname: pipeline
+      schema: analytics
+      threads: 2
